@@ -18,10 +18,39 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
-#.vscode/
+# Local editor and agent settings
+.vscode/
+AGENTS.md
+/.agents/
+/.codex/
+/.aws/
+
+# Local secrets and signing credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+!.env.template
+/credentials/
+/secrets/
+*service-account*.json
+*service_account*.json
+serviceAccount*.json
+*-firebase-adminsdk-*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+
+# Windows and temporary files
+Thumbs.db
+Desktop.ini
+*.tmp
+*.bak
+/tmp/
+/temp/
 
 # Flutter/Dart/Pub related
 **/doc/api/
@@ -32,6 +61,40 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+.flutter-plugins
+
+# Mobile build and profiling artifacts
+*.apk
+*.aab
+*.ipa
+*.dSYM/
+*.xcarchive/
+*.hprof
+
+# Cloud Functions dependencies and compiled output
+node_modules/
+/functions/lib/
+/functions/.runtimeconfig.json
+
+# Firebase emulator cache, logs, and local data exports
+.firebase/
+firebase-debug.log*
+firestore-debug.log*
+database-debug.log*
+ui-debug.log*
+/firebase-export*/
+/emulator-data/
+
+# Python environments, caches, and test output for ml/
+__pycache__/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage
+htmlcov/
 
 # Symbolication related
 app.*.symbols
