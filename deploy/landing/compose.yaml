@@ -1,0 +1,19 @@
+name: flex-e-landing
+
+services:
+  flex-e-web:
+    build: .
+    ports:
+      - "127.0.0.1:18081:80"
+    volumes:
+      - type: bind
+        source: ../../build/presentation/Flex-E-Monitor-1.1.0.apk
+        target: /usr/share/nginx/html/downloads/Flex-E-Monitor-1.1.0.apk
+        read_only: true
+        bind:
+          create_host_path: false
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 5s
+      timeout: 3s
+      retries: 3

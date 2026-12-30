@@ -230,7 +230,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               Text(unit.vehicle.technicianName ?? ''),
               const SizedBox(height: 12),
               Text(
-                '${unit.socPercent.toStringAsFixed(0)}% baterai  •  ${unit.rangeKm.toStringAsFixed(1)} km jangkauan',
+                unit.hasEstimate
+                    ? '${unit.socPercent.toStringAsFixed(0)}% baterai  •  ${unit.rangeKm.toStringAsFixed(1)} km jangkauan'
+                    : 'Persentase dan jangkauan belum tersedia',
                 style: const TextStyle(
                   fontWeight: FontWeight.w700,
                   color: AppColors.ink,

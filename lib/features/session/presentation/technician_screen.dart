@@ -45,6 +45,15 @@ class _TechnicianScreenState extends ConsumerState<TechnicianScreen> {
               : 'Siap untuk perjalanan hari ini?',
         ),
         const SizedBox(height: 24),
+        if (session.failure == SessionFailure.storageUnavailable)
+          const Padding(
+            padding: EdgeInsets.only(bottom: 12),
+            child: InfoBanner(
+              message:
+                  'Sesi belum tersimpan. Periksa ruang penyimpanan lalu coba lagi.',
+              color: AppColors.red,
+            ),
+          ),
         if (!session.isActive) ...[
           SurfaceCard(
             child: Column(
@@ -107,7 +116,8 @@ class _TechnicianScreenState extends ConsumerState<TechnicianScreen> {
                     style: TextStyle(fontSize: 11),
                   ),
                 ),
-                if (session.failure != null)
+                if (session.failure == SessionFailure.locationDenied ||
+                    session.failure == SessionFailure.vehicleUnavailable)
                   Padding(
                     padding: const EdgeInsets.only(bottom: 12),
                     child: InfoBanner(
@@ -120,7 +130,7 @@ class _TechnicianScreenState extends ConsumerState<TechnicianScreen> {
                 GradientButton(
                   label: 'Mulai sesi',
                   icon: Icons.play_arrow_rounded,
-                  onPressed: selected == null
+                  onPressed: selected == null || session.isSaving
                       ? null
                       : () => ref
                             .read(sessionControllerProvider.notifier)
@@ -152,18 +162,22 @@ class _TechnicianScreenState extends ConsumerState<TechnicianScreen> {
                 ),
               ),
               TextButton(
-                onPressed: () async {
-                  final confirmed = await confirmAction(
-                    context,
-                    title: 'Akhiri sesi bertugas?',
-                    message:
-                        'Perjalanan simulasi akan disimpan ke riwayat dan kendaraan dilepas.',
-                    action: 'Akhiri sesi',
-                  );
-                  if (confirmed && mounted) {
-                    ref.read(sessionControllerProvider.notifier).end();
-                  }
-                },
+                onPressed: session.isSaving
+                    ? null
+                    : () async {
+                        final confirmed = await confirmAction(
+                          context,
+                          title: 'Akhiri sesi bertugas?',
+                          message:
+                              'Perjalanan simulasi akan disimpan ke riwayat dan kendaraan dilepas.',
+                          action: 'Akhiri sesi',
+                        );
+                        if (confirmed && mounted) {
+                          await ref
+                              .read(sessionControllerProvider.notifier)
+                              .end();
+                        }
+                      },
                 child: const Text(
                   'Akhiri',
                   style: TextStyle(color: AppColors.red),
@@ -171,12 +185,13 @@ class _TechnicianScreenState extends ConsumerState<TechnicianScreen> {
               ),
             ],
           ),
-          VehicleOverview(unit: unit),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            onPressed: () => context.go('/map'),
-            icon: const Icon(Icons.map_outlined),
-            label: const Text('Lihat posisi kendaraan'),
+          VehicleOverview(
+            unit: unit,
+            action: OutlinedButton.icon(
+              onPressed: () => context.go('/map'),
+              icon: const Icon(Icons.map_outlined),
+              label: const Text('Lihat posisi kendaraan'),
+            ),
           ),
         ],
         SectionHeading(

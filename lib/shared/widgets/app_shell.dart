@@ -26,6 +26,8 @@ class AppShell extends ConsumerWidget {
     final showBack =
         path.startsWith('/unit/') ||
         path.startsWith('/trip/') ||
+        path.startsWith('/sensor-history/') ||
+        path == '/sensor-test' ||
         path == '/notifications' ||
         path == '/management';
     ref.listen(notificationControllerProvider, (previous, next) {
@@ -107,10 +109,13 @@ class AppShell extends ConsumerWidget {
                       color: AppColors.muted,
                     ),
                     const SizedBox(width: 5),
-                    const Expanded(
+                    Expanded(
                       child: Text(
-                        'MODE PROTOTIPE • DATA SIMULASI',
-                        style: TextStyle(
+                        path == '/sensor-test' ||
+                                path.startsWith('/sensor-history/')
+                            ? 'DATA SENSOR ELEKTRO'
+                            : 'MODE PROTOTIPE • DATA SIMULASI',
+                        style: const TextStyle(
                           fontSize: 9,
                           letterSpacing: 1.2,
                           color: AppColors.muted,

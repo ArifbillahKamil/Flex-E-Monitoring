@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/storage/workspace_store.dart';
 import '../../auth/application/auth_controller.dart';
 import '../../auth/domain/app_user.dart';
 import '../../fleet/application/fleet_controller.dart';
@@ -11,12 +12,12 @@ final tripRepositoryProvider = Provider<TripRepository>(
 
 class HistoryController extends Notifier<List<Trip>> {
   @override
-  List<Trip> build() => List.unmodifiable(
-    ref
+  List<Trip> build() => List.unmodifiable([
+    ...ref.watch(workspaceControllerProvider.select((data) => data.trips)),
+    ...ref
         .watch(tripRepositoryProvider)
         .initialTrips(ref.watch(demoClockProvider)()),
-  );
-  void add(Trip trip) => state = List.unmodifiable([trip, ...state]);
+  ]);
 }
 
 final historyControllerProvider =

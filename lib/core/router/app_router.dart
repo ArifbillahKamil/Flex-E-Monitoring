@@ -7,11 +7,13 @@ import '../../features/auth/presentation/welcome_screen.dart';
 import '../../features/fleet/presentation/fleet_dashboard_screen.dart';
 import '../../features/fleet/presentation/unit_detail_screen.dart';
 import '../../features/history/presentation/history_screen.dart';
+import '../../features/history/presentation/sensor_history_screen.dart';
 import '../../features/history/presentation/trip_detail_screen.dart';
 import '../../features/management/presentation/settings_screen.dart';
 import '../../features/map/presentation/map_screen.dart';
 import '../../features/notification/presentation/notifications_screen.dart';
 import '../../features/session/presentation/technician_screen.dart';
+import '../../features/telemetry/presentation/solar_sensor_screen.dart';
 import '../../shared/widgets/app_shell.dart';
 import 'role_guard.dart';
 
@@ -38,6 +40,10 @@ final appRouterProvider = Provider<GoRouter>((ref) {
             builder: (context, state) => const FleetDashboardScreen(),
           ),
           GoRoute(
+            path: '/sensor-test',
+            builder: (context, state) => const SolarSensorScreen(),
+          ),
+          GoRoute(
             path: '/map',
             builder: (context, state) =>
                 MapScreen(deviceId: state.uri.queryParameters['unit']),
@@ -45,6 +51,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: '/history',
             builder: (context, state) => const HistoryScreen(),
+          ),
+          GoRoute(
+            path: '/sensor-history/bench',
+            builder: (context, state) =>
+                const SensorHistoryScreen(benchTest: true),
+          ),
+          GoRoute(
+            path: '/sensor-history/live',
+            builder: (context, state) =>
+                const SensorHistoryScreen(benchTest: false),
           ),
           GoRoute(
             path: '/settings',

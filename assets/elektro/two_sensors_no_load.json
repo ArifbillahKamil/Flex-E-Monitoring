@@ -1,0 +1,128 @@
+[
+  {
+    "timestamp": 1798546158555,
+    "panel": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.0,
+      "daya": 0.0,
+      "energi": 831,
+      "ok": true,
+      "tegangan": 13.23
+    },
+    "baterai": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.02,
+      "daya": 0.2,
+      "energi": 116,
+      "ok": true,
+      "tegangan": 13.15
+    }
+  },
+  {
+    "timestamp": 1798546163678,
+    "panel": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.0,
+      "daya": 0.0,
+      "energi": 831,
+      "ok": true,
+      "tegangan": 13.23
+    },
+    "baterai": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.02,
+      "daya": 0.2,
+      "energi": 116,
+      "ok": true,
+      "tegangan": 13.15
+    }
+  },
+  {
+    "timestamp": 1798546168818,
+    "panel": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.0,
+      "daya": 0.0,
+      "energi": 831,
+      "ok": true,
+      "tegangan": 13.23
+    },
+    "baterai": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.02,
+      "daya": 0.2,
+      "energi": 116,
+      "ok": true,
+      "tegangan": 13.15
+    }
+  },
+  {
+    "timestamp": 1798546173494,
+    "panel": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.0,
+      "daya": 0.0,
+      "energi": 831,
+      "ok": true,
+      "tegangan": 13.23
+    },
+    "baterai": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.02,
+      "daya": 0.2,
+      "energi": 116,
+      "ok": true,
+      "tegangan": 13.15
+    }
+  },
+  {
+    "timestamp": 1798546178438,
+    "panel": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.0,
+      "daya": 0.0,
+      "energi": 831,
+      "ok": true,
+      "tegangan": 13.23
+    },
+    "baterai": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.02,
+      "daya": 0.2,
+      "energi": 116,
+      "ok": true,
+      "tegangan": 13.15
+    }
+  },
+  {
+    "timestamp": 1798546183834,
+    "panel": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.0,
+      "daya": 0.0,
+      "energi": 831,
+      "ok": true,
+      "tegangan": 13.23
+    },
+    "baterai": {
+      "alarm_rendah": 0,
+      "alarm_tinggi": 0,
+      "arus": 0.02,
+      "daya": 0.2,
+      "energi": 116,
+      "ok": true,
+      "tegangan": 13.15
+    }
+  }
+]

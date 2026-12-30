@@ -200,26 +200,54 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 24),
           const InfoBanner(
             message:
-                'Flex-E Monitor • Prototipe 0.1\nData simulasi berada di memori aplikasi. Untuk mencoba role lain, keluar lalu pilih akun demo lainnya.',
+                'Login, sesi bertugas, dan riwayat tersimpan di perangkat ini. Untuk mengganti peran, keluar lalu pilih akun demo lainnya.',
             icon: Icons.science_outlined,
           ),
           const SizedBox(height: 22),
           OutlinedButton.icon(
-            onPressed: () async {
-              final active = ref.read(sessionControllerProvider).isActive;
-              final confirmed = await confirmAction(
-                context,
-                title: 'Keluar dari akun?',
-                message: active
-                    ? 'Sesi bertugas aktif akan diakhiri dan disimpan ke riwayat simulasi.'
-                    : 'Anda dapat masuk kembali dengan akun demo.',
-                action: 'Keluar',
-              );
-              if (!confirmed || !context.mounted) return;
-              ref.read(sessionControllerProvider.notifier).end();
-              ref.read(notificationControllerProvider.notifier).clear();
-              ref.read(authControllerProvider.notifier).logout();
-            },
+            onPressed: ref.watch(sessionControllerProvider).isSaving
+                ? null
+                : () async {
+                    final active = ref.read(sessionControllerProvider).isActive;
+                    final confirmed = await confirmAction(
+                      context,
+                      title: 'Keluar dari akun?',
+                      message: active
+                          ? 'Sesi bertugas aktif akan diakhiri dan disimpan ke riwayat simulasi.'
+                          : 'Anda dapat masuk kembali dengan akun demo.',
+                      action: 'Keluar',
+                    );
+                    if (!confirmed || !context.mounted) return;
+                    final ended = await ref
+                        .read(sessionControllerProvider.notifier)
+                        .end();
+                    if (!context.mounted) return;
+                    if (!ended) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Sesi belum tersimpan. Coba keluar lagi.',
+                          ),
+                        ),
+                      );
+                      return;
+                    }
+                    final loggedOut = await ref
+                        .read(authControllerProvider.notifier)
+                        .logout();
+                    if (!context.mounted) return;
+                    if (!loggedOut) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text(
+                            'Status logout belum tersimpan. Coba lagi.',
+                          ),
+                        ),
+                      );
+                      return;
+                    }
+                    ref.read(notificationControllerProvider.notifier).clear();
+                  },
             icon: const Icon(Icons.logout_rounded, color: AppColors.red),
             label: const Text('Keluar', style: TextStyle(color: AppColors.red)),
           ),

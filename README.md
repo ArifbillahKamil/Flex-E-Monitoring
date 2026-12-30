@@ -12,7 +12,9 @@ flutter devices
 flutter run -d <device-id>
 ```
 
-Tile OpenStreetMap membutuhkan internet. Penanda posisi tetap tersedia saat tile gagal dimuat. Prototipe dapat dijalankan tanpa konfigurasi Firebase.
+Tile OpenStreetMap dan pembacaan sensor Elektro membutuhkan internet. Penanda posisi tetap tersedia saat tile gagal dimuat. Login, sesi, dan riwayat lokal dapat digunakan tanpa konfigurasi Firebase Flex-E.
+
+Untuk mencoba aliran telemetri perangkat tanpa ESP32, ikuti [panduan Firebase Emulator dan simulator](docs/telemetry_integration.md). Mode ini memakai emulator Android dan punya opsi terpisah dari peluncuran demo biasa.
 
 ## Akun demo
 
@@ -32,13 +34,15 @@ Pilihan role di login mengisi kredensial contoh. Repository menentukan role dari
 5. Keluar, lalu masuk sebagai operator. Coba pencarian dan filter armada, detail unit, peta dengan marker yang dapat dipilih, serta pratinjau pengelolaan melalui halaman Akun.
 6. Flex-E 03 memiliki contoh sesi yatim dengan lokasi lebih lama dari 60 menit. Operator dapat melepasnya dengan konfirmasi pada detail unit.
 
-Data berada dalam memori selama aplikasi berjalan, termasuk riwayat yang dibuat dari sesi demo. Mulai ulang proses aplikasi untuk mengembalikan fixture awal. Data telemetri berubah melalui kontrol simulasi. Setelah lebih dari 30 detik tanpa pembaruan, data ditandai usang. Pilih Normal untuk menyegarkan data contoh.
+Pada Android dan iOS, sesi login, kendaraan dalam simulasi, sesi aktif, dan perjalanan yang selesai tersimpan di perangkat. Menutup aplikasi akan mempertahankan sesi. Keluar lewat menu Akun mengakhiri sesi dan menghapus status login, sementara riwayat tetap tersedia. Data lokal hanya berlaku untuk instalasi yang sama dan dapat hilang jika aplikasi dihapus atau penyimpanannya dibersihkan.
+
+Pada akun Operator, buka **Armada → Uji sensor Elektro** untuk membaca Firebase Elektro langsung. Menu **Riwayat → Riwayat sensor Elektro** memuat enam sampel uji tanpa beban pada 29 Desember 2026 dan hingga 50 pembacaan baru yang tersimpan saat layar sensor dibuka.
 
 ## Cakupan prototipe
 
 Sudah tersedia landing, login dua role, pembatas rute, sesi/pemilihan kendaraan, perhitungan persentase energi Wh, estimasi sederhana, status kritis dengan histeresis, notifikasi dalam aplikasi, dashboard/filter armada, detail energi, peta, riwayat/detail perjalanan, akun, dan pelepasan sesi yatim.
 
-Pengelolaan akun/kendaraan/konfigurasi berupa pratinjau baca saja. Autentikasi Firebase, transaksi klaim lintas perangkat, GNSS dan izin OS/background, penyimpanan persisten, push FCM, ekspor CSV, perekaman sampel/jejak perjalanan, koreksi drift baterai, dan training/inferensi model merupakan tahap integrasi berikutnya. Prototipe menampilkan estimasi sederhana berdasarkan fallback 36,5 Wh/km. Kontrol skenario mengatur ulang snapshot contoh untuk meninjau UI, sehingga angka riwayat dari pergantian skenario bukan pengukuran konsumsi aktual.
+Pengelolaan akun/kendaraan/konfigurasi berupa pratinjau baca saja. Autentikasi Firebase, sinkronisasi lintas perangkat, transaksi klaim lintas perangkat, GNSS dan izin OS/background, push FCM, ekspor CSV, perekaman jejak perjalanan nyata, koreksi drift baterai, dan training/inferensi model masih merupakan tahap integrasi. Prototipe menampilkan estimasi sederhana berdasarkan fallback 36,5 Wh/km. Perjalanan dari kontrol simulasi dicatat sebagai simulasi.
 
 Kontrak Firebase dan payload perangkat mengikuti AGENTS.md serta SDD bagian 5. Keputusan pengguna tanggal 9 November 2026 menetapkan scope internal dua role sesuai AGENTS.md dan SDD. Tampilan mengambil inspirasi gradasi lavender/biru/mint, kartu putih, dan navigasi bawah pada SDD halaman 33–34. Perbedaan SRS bagian 2.2–2.3 dicatat di AGENTS.md.
 

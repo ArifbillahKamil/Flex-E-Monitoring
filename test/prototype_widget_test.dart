@@ -153,13 +153,32 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Daftar kendaraan'), findsOneWidget);
       await capture(tester, '05-fleet');
-      await tester.scrollUntilVisible(
-        find.text('Energi kritis').first,
-        240,
-        scrollable: find.byType(Scrollable).first,
-      );
-      await tester.tap(find.widgetWithText(ChoiceChip, 'Energi kritis'));
+      await tester.tap(find.text('Uji sensor Elektro'));
       await tester.pumpAndSettle();
+      expect(find.text('Sumber: data contoh'), findsOneWidget);
+      expect(find.text('Panel surya'), findsOneWidget);
+      expect(find.text('Baterai'), findsOneWidget);
+      expect(find.text('84,02 V'), findsOneWidget);
+      expect(find.text('13,49 V'), findsOneWidget);
+      expect(find.text('41 Wh'), findsOneWidget);
+      expect(find.text('14 Wh'), findsOneWidget);
+      await capture(tester, '08-solar-sensor-test');
+      await tester.tap(find.byTooltip('Kembali'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.bySemanticsLabel('Energi kritis, 1 kendaraan'));
+      await tester.pumpAndSettle();
+      expect(find.text('1 dari 4 kendaraan'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), '  FLEXE-01  ');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      expect(find.text('Unit tidak ditemukan'), findsOneWidget);
+      await tester.tap(find.text('Reset filter'));
+      await tester.pumpAndSettle();
+      expect(find.text('4 dari 4 kendaraan'), findsOneWidget);
+      await tester.enterText(find.byType(TextField), '  FLEXE-02  ');
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      expect(find.text('1 dari 4 kendaraan'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Flex-E 02'),
         200,
@@ -168,6 +187,8 @@ void main() {
       await tester.tap(find.text('Flex-E 02'));
       await tester.pumpAndSettle();
       expect(find.text('Detail kendaraan'), findsOneWidget);
+      expect(find.text('Sisa baterai'), findsOneWidget);
+      expect(find.text('Lihat pada peta'), findsOneWidget);
       await capture(tester, '06-unit-detail');
       await tester.tap(find.byTooltip('Kembali'));
       await tester.pumpAndSettle();
@@ -194,6 +215,10 @@ void main() {
     container.read(appRouterProvider).go('/fleet');
     await tester.pumpAndSettle();
     expect(find.text('Mulai sesi bertugas'), findsOneWidget);
+    container.read(appRouterProvider).go('/sensor-test');
+    await tester.pumpAndSettle();
+    expect(find.text('Mulai sesi bertugas'), findsOneWidget);
+    expect(find.text('Uji sensor Elektro'), findsNothing);
     container.read(appRouterProvider).go('/unit/flexe-02');
     await tester.pumpAndSettle();
     expect(find.text('Unit tidak tersedia'), findsOneWidget);

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: ^3.9.2
@@ -38,6 +38,9 @@ dependencies:
   go_router: ^14.8.1
   flutter_map: ^7.0.2
   latlong2: ^0.9.1
+  firebase_core: 3.15.2
+  firebase_database: 11.3.10
+  path_provider: 2.1.5
 
 dev_dependencies:
   flutter_test:
@@ -61,6 +64,8 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  assets:
+    - assets/elektro/two_sensors_no_load.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

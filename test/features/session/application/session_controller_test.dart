@@ -45,12 +45,12 @@ void main() {
   test('menolak izin dan kendaraan terpakai tanpa membuat sesi', () async {
     await login();
     final controller = container.read(sessionControllerProvider.notifier);
-    controller.start('flexe-01', locationConsent: false);
+    await controller.start('flexe-01', locationConsent: false);
     expect(
       container.read(sessionControllerProvider).failure,
       SessionFailure.locationDenied,
     );
-    controller.start('flexe-02', locationConsent: true);
+    await controller.start('flexe-02', locationConsent: true);
     expect(
       container.read(sessionControllerProvider).failure,
       SessionFailure.vehicleUnavailable,
@@ -63,17 +63,19 @@ void main() {
     () async {
       await login();
       final session = container.read(sessionControllerProvider.notifier);
-      session.start('flexe-01', locationConsent: true);
-      session.start('flexe-04', locationConsent: true);
+      await session.start('flexe-01', locationConsent: true);
+      await session.start('flexe-04', locationConsent: true);
       expect(container.read(sessionControllerProvider).deviceId, 'flexe-01');
       expect(
         container.read(visibleUnitsProvider).single.vehicle.deviceId,
         'flexe-01',
       );
-      container.read(fleetControllerProvider.notifier).advance('flexe-01');
+      await container
+          .read(fleetControllerProvider.notifier)
+          .advance('flexe-01');
       now = now.add(const Duration(minutes: 10));
-      session.end();
-      session.end();
+      await session.end();
+      await session.end();
       final trip = container.read(visibleTripsProvider).first;
       expect(trip.distanceKm, 1);
       expect(trip.energyOutWh, closeTo(36.5, .001));
@@ -91,7 +93,7 @@ void main() {
     'notifikasi sekali per transisi kritis dan ditunda saat usang',
     () async {
       await login();
-      container
+      await container
           .read(sessionControllerProvider.notifier)
           .start('flexe-01', locationConsent: true);
       final subscription = container.listen(
@@ -100,15 +102,15 @@ void main() {
       );
       addTearDown(subscription.close);
       final fleet = container.read(fleetControllerProvider.notifier);
-      fleet.simulate('flexe-01', DemoScenario.critical);
+      await fleet.simulate('flexe-01', DemoScenario.critical);
       container.read(visibleUnitsProvider);
       expect(container.read(notificationControllerProvider).length, 1);
-      fleet.advance('flexe-01');
+      await fleet.advance('flexe-01');
       container.read(visibleUnitsProvider);
       expect(container.read(notificationControllerProvider).length, 1);
-      fleet.simulate('flexe-01', DemoScenario.normal);
+      await fleet.simulate('flexe-01', DemoScenario.normal);
       container.read(visibleUnitsProvider);
-      fleet.simulate('flexe-01', DemoScenario.critical);
+      await fleet.simulate('flexe-01', DemoScenario.critical);
       container.read(visibleUnitsProvider);
       expect(container.read(notificationControllerProvider).length, 2);
       now = now.add(const Duration(seconds: 31));

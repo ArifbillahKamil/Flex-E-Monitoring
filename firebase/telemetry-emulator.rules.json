@@ -1,0 +1,12 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "devices": {
+      "$deviceId": {
+        "latest": { ".read": true },
+        "readings": { ".read": true }
+      }
+    }
+  }
+}

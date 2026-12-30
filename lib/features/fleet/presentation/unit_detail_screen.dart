@@ -38,12 +38,15 @@ class UnitDetailScreen extends ConsumerWidget {
         const SizedBox(height: 6),
         Text(unit.vehicle.technicianName ?? 'Kendaraan siap digunakan'),
         const SizedBox(height: 24),
-        VehicleOverview(unit: unit),
-        const SizedBox(height: 16),
-        OutlinedButton.icon(
-          onPressed: () => context.go('/map?unit=$deviceId'),
-          icon: const Icon(Icons.map_outlined),
-          label: const Text('Lihat pada peta'),
+        VehicleOverview(
+          unit: unit,
+          action: unit.vehicle.technicianUid == null
+              ? null
+              : OutlinedButton.icon(
+                  onPressed: () => context.go('/map?unit=$deviceId'),
+                  icon: const Icon(Icons.map_outlined),
+                  label: const Text('Lihat pada peta'),
+                ),
         ),
         if (orphan) ...[
           const SizedBox(height: 16),
@@ -62,9 +65,16 @@ class UnitDetailScreen extends ConsumerWidget {
                 action: 'Lepas sesi',
               );
               if (confirmed && context.mounted) {
-                ref
+                final saved = await ref
                     .read(fleetControllerProvider.notifier)
                     .releaseOrphan(deviceId);
+                if (!saved && context.mounted) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(
+                      content: Text('Perubahan belum tersimpan. Coba lagi.'),
+                    ),
+                  );
+                }
               }
             },
             child: const Text('Lepas sesi'),

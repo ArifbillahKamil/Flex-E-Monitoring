@@ -152,8 +152,11 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                       ),
                       if (auth.failure != null) ...[
                         const SizedBox(height: 16),
-                        const InfoBanner(
-                          message: 'Email atau kata sandi salah',
+                        InfoBanner(
+                          message:
+                              auth.failure == AuthFailure.storageUnavailable
+                              ? 'Login belum tersimpan. Periksa ruang penyimpanan lalu coba lagi.'
+                              : 'Email atau kata sandi salah',
                           color: AppColors.red,
                           icon: Icons.error_outline,
                         ),

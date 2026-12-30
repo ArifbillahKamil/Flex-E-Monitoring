@@ -13,7 +13,7 @@ class AppUser {
   final UserRole role;
 }
 
-enum AuthFailure { invalidCredentials }
+enum AuthFailure { invalidCredentials, storageUnavailable }
 
 class AuthResult {
   const AuthResult.success(AppUser value) : user = value, failure = null;

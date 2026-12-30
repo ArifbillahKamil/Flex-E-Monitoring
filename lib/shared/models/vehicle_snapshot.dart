@@ -12,6 +12,8 @@ class VehicleSnapshot {
     required this.mpptWh,
     required this.mpptVoltageV,
     required this.mpptCurrentA,
+    this.batteryPowerW,
+    this.mpptPowerW,
     required this.speedKmh,
     required this.distanceKm,
     required this.latitude,
@@ -30,6 +32,8 @@ class VehicleSnapshot {
   final double mpptWh;
   final double mpptVoltageV;
   final double mpptCurrentA;
+  final double? batteryPowerW;
+  final double? mpptPowerW;
   final double speedKmh;
   final double distanceKm;
   final double latitude;
@@ -45,6 +49,11 @@ class VehicleSnapshot {
     double? voltageV,
     double? currentA,
     double? batteryWh,
+    double? mpptWh,
+    double? mpptVoltageV,
+    double? mpptCurrentA,
+    double? batteryPowerW,
+    double? mpptPowerW,
     double? speedKmh,
     double? distanceKm,
     DateTime? lastSeen,
@@ -58,9 +67,11 @@ class VehicleSnapshot {
     voltageV: voltageV ?? this.voltageV,
     currentA: currentA ?? this.currentA,
     batteryWh: batteryWh ?? this.batteryWh,
-    mpptWh: mpptWh,
-    mpptVoltageV: mpptVoltageV,
-    mpptCurrentA: mpptCurrentA,
+    mpptWh: mpptWh ?? this.mpptWh,
+    mpptVoltageV: mpptVoltageV ?? this.mpptVoltageV,
+    mpptCurrentA: mpptCurrentA ?? this.mpptCurrentA,
+    batteryPowerW: batteryPowerW ?? this.batteryPowerW,
+    mpptPowerW: mpptPowerW ?? this.mpptPowerW,
     speedKmh: speedKmh ?? this.speedKmh,
     distanceKm: distanceKm ?? this.distanceKm,
     latitude: latitude,

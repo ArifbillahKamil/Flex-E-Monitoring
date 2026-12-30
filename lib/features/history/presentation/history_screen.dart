@@ -3,13 +3,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../shared/widgets/design_system.dart';
+import '../../auth/application/auth_controller.dart';
+import '../../auth/domain/app_user.dart';
 import '../application/history_controller.dart';
+import '../application/sensor_history_provider.dart';
 
 class HistoryScreen extends ConsumerWidget {
   const HistoryScreen({super.key});
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final trips = ref.watch(visibleTripsProvider);
+    final operator =
+        ref.watch(authControllerProvider).user?.role == UserRole.operator;
+    final sensorSamples = ref.watch(sensorHistoryProvider);
+    final benchTest = ref.watch(sensorBenchTestProvider);
     final distance = trips.fold(0.0, (sum, trip) => sum + trip.distanceKm);
     return ListView(
       padding: const EdgeInsets.all(22),
@@ -19,7 +26,37 @@ class HistoryScreen extends ConsumerWidget {
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         const SizedBox(height: 6),
-        const Text('Catatan perjalanan dan konsumsi energi.'),
+        const Text('Catatan perjalanan dan pembacaan sensor yang tersimpan.'),
+        if (operator && (sensorSamples.isNotEmpty || benchTest.isNotEmpty)) ...[
+          const SectionHeading(title: 'Riwayat sensor Elektro'),
+          SurfaceCard(
+            padding: const EdgeInsets.symmetric(horizontal: 8),
+            child: Column(
+              children: [
+                if (benchTest.isNotEmpty)
+                  ListTile(
+                    title: const Text('Uji dua sensor tanpa beban'),
+                    subtitle: Text(
+                      '${formatDate(benchTest.first.timestamp.toLocal())} • ${benchTest.length} sampel',
+                    ),
+                    leading: const Icon(Icons.science_outlined),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push('/sensor-history/bench'),
+                  ),
+                if (sensorSamples.isNotEmpty)
+                  ListTile(
+                    title: const Text('Pembacaan Firebase tersimpan'),
+                    subtitle: Text(
+                      '${sensorSamples.length} sampel di perangkat ini',
+                    ),
+                    leading: const Icon(Icons.sensors_rounded),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => context.push('/sensor-history/live'),
+                  ),
+              ],
+            ),
+          ),
+        ],
         const SizedBox(height: 24),
         Row(
           children: [
@@ -138,7 +175,7 @@ class HistoryScreen extends ConsumerWidget {
         const SizedBox(height: 8),
         const InfoBanner(
           message:
-              'Riwayat demo disimpan dalam memori dan direset saat aplikasi dimulai ulang.',
+              'Perjalanan simulasi yang selesai tersimpan di perangkat ini.',
           icon: Icons.science_outlined,
         ),
       ],

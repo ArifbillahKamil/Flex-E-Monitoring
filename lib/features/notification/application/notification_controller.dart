@@ -26,7 +26,7 @@ class NotificationController extends Notifier<List<EnergyAlert>> {
             previous?.any(
               (u) =>
                   u.vehicle.deviceId == unit.vehicle.deviceId &&
-                  u.status == UnitStatus.critical,
+                  u.energyIsCritical,
             ) ??
             false;
         if (unit.status == UnitStatus.critical &&
